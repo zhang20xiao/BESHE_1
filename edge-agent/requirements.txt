@@ -1,0 +1,7 @@
+# Python 依赖文件
+# IoT 相关依赖
+paho-mqtt==1.6.1           # MQTT 客户端库
+python-dotenv==0.19.0      # 环境变量管理
+
+# 数据处理依赖
+numpy==1.23.0              # 数值计算

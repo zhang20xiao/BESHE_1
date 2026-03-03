@@ -1,0 +1,105 @@
+# 机车检修数字孪生系统 - 容器编排配置
+# 使用 docker compose up -d 一键启动整个系统
+
+services:
+  # ==================== MQTT Broker ====================
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: locomotive-mqtt-broker
+    ports:
+      - "1883:1883"      # MQTT 标准端口
+      - "9001:9001"      # WebSocket 端口
+    volumes:
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
+    environment:
+      - TZ=Asia/Shanghai
+    networks:
+      - locomotive-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-h", "localhost", "-t", "$$SYS/#", "-C", "1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ==================== 云端数据服务 ====================
+  data-service:
+    # 🚨 修复 1：删除了官方空白镜像声明，让它强制使用你 build 出来的镜像
+    image: locomotive-data-service:local 
+    container_name: locomotive-data-service
+    build:
+      context: ./cloud-services/data-service
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"      # Spring Boot 应用端口
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - JAVA_OPTS=-Xmx512m -Xms256m
+      - TZ=Asia/Shanghai
+      # MQTT 连接配置
+      - MQTT_BROKER_URL=tcp://mosquitto:1883
+      - MQTT_CLIENT_ID=data_service_consumer_001
+      - MQTT_TOPIC=machine/+/sensors/data
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    networks:
+      - locomotive-network
+    restart: unless-stopped
+    # 🚨 修复 2：注释掉了 healthcheck，因为 JRE 镜像默认没装 curl，会导致一直显示 unhealthy
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+    #   interval: 15s
+    #   timeout: 5s
+    #   retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ==================== 前端应用 ====================
+  frontend:
+    image: node:18-alpine
+    container_name: locomotive-frontend
+    working_dir: /app
+    # 🚨 修复 3：容器启动时先安装依赖 (npm install)，然后再启动 (npm run dev)
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      # 🚨 修复 4：将宿主机的 3000 端口映射到 Vite 的默认 5173 端口
+      - "3000:5173"      
+    environment:
+      - TZ=Asia/Shanghai
+      - VITE_API_URL=http://localhost:8080/api
+    depends_on:
+      - data-service
+    networks:
+      - locomotive-network
+    restart: unless-stopped
+    volumes:
+      # 开发模式：热重载
+      - ./frontend:/app
+      - /app/node_modules
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ==================== 网络配置 ====================
+networks:
+  locomotive-network:
+    driver: bridge
+
+# ==================== 数据卷配置 ====================
+volumes:
+  mosquitto_data:
+    driver: local
+  mosquitto_logs:
+    driver: local

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"cd ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service''; Remove-Item -Force -ErrorAction SilentlyContinue DataServiceApplication.java, WebSocketConfig.java, MqttConfig.java, MachineDataWebSocketHandler.java, application.yml; Remove-Item -Recurse -Force -ErrorAction SilentlyContinue src\\\\config, src\\\\entity, src\\\\controller, src\\\\service, src\\\\DataServiceApplication.java\")",
+      "Bash(python3:*)",
+      "Bash(powershell -Command \"Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\src\\\\service'' -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\src\\\\entity'' -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\src\\\\controller'' -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\src\\\\config'' -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\src\\\\DataServiceApplication.java'' -Force -ErrorAction SilentlyContinue; Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\DataServiceApplication.java'' -Force -ErrorAction SilentlyContinue; Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\WebSocketConfig.java'' -Force -ErrorAction SilentlyContinue; Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\MqttConfig.java'' -Force -ErrorAction SilentlyContinue; Remove-Item -Path ''d:\\\\ALL FILES OF BESHE\\\\code_xiteum\\\\cloud-services\\\\data-service\\\\MachineDataWebSocketHandler.java'' -Force -ErrorAction SilentlyContinue\")",
+      "Bash(find '/d/ALL FILES OF BESHE/code_xiteum/cloud-services/data-service' -maxdepth 1 -name 'DataServiceApplication.java' -delete)",
+      "Bash(bash \"d:/ALL FILES OF BESHE/code_xiteum/cleanup.sh\")"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+# 机车数据服务配置文件
+spring:
+  application:
+    # 应用名称
+    name: data-service
+  # 服务器配置
+  server:
+    # 服务器端口
+    port: 8080
+    servlet:
+      # 应用上下文路径
+      context-path: /api
+
+# 日志配置
+logging:
+  level:
+    # 设置日志级别
+    root: INFO
+    com.locomotive: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    # 日志输出格式
+    console: "%d{yyyy-MM-dd HH:mm:ss} - [%thread] - %-5level %logger{36} - %msg%n"
+
+# MQTT 配置
+mqtt:
+  broker:
+    # MQTT Broker 地址
+    host: localhost
+    # MQTT Broker 端口
+    port: 1883
+  # MQTT 连接配置
+  client:
+    # 客户端 ID
+    id: cloud-data-service-001
+    # 连接超时时间（秒）
+    connection-timeout: 10
+    # 心跳保活时间（秒）
+    keep-alive: 60
+    # 自动重连
+    auto-reconnect: true
+
+# WebSocket 配置
+websocket:
+  # 允许的来源（CORS）
+  allowed-origins: "*"
+  # WebSocket 端点路径
+  endpoint: /ws/machine-data
